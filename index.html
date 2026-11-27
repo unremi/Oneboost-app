@@ -42,19 +42,15 @@
             font-size: 14px;
         }
 
-        /* --- АНИМИРОВАННЫЙ ФОН --- */
+        /* --- ФОН --- */
         .bg-glow {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
             background: 
                 radial-gradient(circle at 15% 10%, rgba(115, 84, 255, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 85% 90%, rgba(255, 74, 34, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(115, 84, 255, 0.08) 0%, transparent 60%);
+                radial-gradient(circle at 85% 90%, rgba(255, 74, 34, 0.12) 0%, transparent 40%);
             animation: bgPulse 8s ease-in-out infinite;
         }
-        @keyframes bgPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.05); }
-        }
+        @keyframes bgPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.05); } }
 
         .svg-icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -65,23 +61,17 @@
         .logo .boost { color: #fff; }
         
         .support-btn-top { 
-            width: 42px; height: 42px; 
-            background: var(--bg-card);
-            border: 1px solid var(--border); 
-            border-radius: 14px;
-            display: flex; justify-content: center; align-items: center; 
-            cursor: pointer; text-decoration: none; color: var(--text-main);
-            transition: all 0.2s ease;
+            width: 42px; height: 42px; background: var(--bg-card); border: 1px solid var(--border); 
+            border-radius: 14px; display: flex; justify-content: center; align-items: center; 
+            cursor: pointer; text-decoration: none; color: var(--text-main); transition: all 0.2s;
         }
-        .support-btn-top:hover { background: var(--bg-card-2); border-color: var(--border-strong); }
-        .support-btn-top .svg-icon { width: 20px; height: 20px; }
+        .support-btn-top:active { background: var(--bg-card-2); }
 
         /* --- БАННЕР --- */
         .hero-banner {
             position: relative; border-radius: var(--radius-lg); overflow: hidden;
             background: linear-gradient(135deg, #7354FF 0%, #3B1F9C 100%);
-            padding: 24px; margin-bottom: 24px;
-            box-shadow: 0 20px 40px -10px rgba(115, 84, 255, 0.4);
+            padding: 24px; margin-bottom: 24px; box-shadow: 0 20px 40px -10px rgba(115, 84, 255, 0.4);
             min-height: 160px; display: flex; flex-direction: column; justify-content: center;
         }
         .hero-banner::before {
@@ -89,14 +79,8 @@
             background: radial-gradient(circle, rgba(255, 74, 34, 0.5) 0%, transparent 70%);
             border-radius: 50%; filter: blur(20px);
         }
-        .hero-badge {
-            display: inline-block; background: var(--accent); color: #fff;
-            font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 20px;
-            margin-bottom: 12px; width: fit-content; letter-spacing: 0.5px; text-transform: uppercase;
-            box-shadow: 0 4px 12px rgba(255, 74, 34, 0.4); position: relative; z-index: 1;
-        }
         .hero-title { font-size: 26px; font-weight: 900; line-height: 1.1; margin-bottom: 8px; position: relative; z-index: 1; letter-spacing: -0.5px; }
-        .hero-desc { font-size: 13px; color: rgba(255,255,255,0.8); position: relative; z-index: 1; margin-bottom: 16px; max-width: 70%; }
+        .hero-desc { font-size: 13px; color: rgba(255,255,255,0.8); position: relative; z-index: 1; margin-bottom: 16px; max-width: 80%; }
         .hero-cta {
             position: relative; z-index: 1; width: fit-content;
             background: #fff; color: #1A1530; border: none; padding: 12px 22px;
@@ -110,7 +94,7 @@
         .section-title { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
         .section-link { font-size: 13px; color: var(--primary); font-weight: 700; cursor: pointer; }
 
-        /* --- КАРУСЕЛЬ (ХИТЫ) --- */
+        /* --- КАРУСЕЛЬ --- */
         .hits-grid {
             display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
             scrollbar-width: none; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
@@ -125,22 +109,19 @@
         .hit-card:active { transform: scale(0.96); border-color: var(--border-strong); }
         .hit-badge {
             position: absolute; top: 10px; right: 10px; background: var(--accent-grad);
-            color: #fff; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
-            letter-spacing: 0.5px; z-index: 2;
+            color: #fff; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; z-index: 2;
         }
         .hit-image {
             width: 100%; height: 80px; border-radius: 12px; margin-bottom: 10px;
             background: linear-gradient(135deg, rgba(115,84,255,0.3) 0%, rgba(255,74,34,0.1) 100%);
-            display: flex; justify-content: center; align-items: center;
-            position: relative; overflow: hidden;
+            display: flex; justify-content: center; align-items: center; position: relative;
         }
         .hit-image svg { width: 36px; height: 36px; stroke: #fff; opacity: 0.6; }
         .hit-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
         .hit-price { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 10px; }
         .hit-btn {
             width: 100%; background: var(--accent-grad); color: #fff; border: none;
-            padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 800;
-            cursor: pointer; transition: all 0.15s ease;
+            padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s;
         }
         .hit-btn:active { transform: scale(0.92); }
 
@@ -151,307 +132,141 @@
             border-radius: var(--radius-md); padding: 16px; cursor: pointer;
             display: flex; flex-direction: column; gap: 8px; transition: all 0.2s;
         }
-        .qa-card:active { transform: scale(0.97); border-color: var(--border-strong); }
-        .qa-icon {
-            width: 40px; height: 40px; border-radius: 12px;
-            background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center;
-            color: var(--primary);
-        }
+        .qa-card:active { transform: scale(0.97); }
+        .qa-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center; color: var(--primary); }
         .qa-title { font-size: 14px; font-weight: 800; color: #fff; }
         .qa-sub { font-size: 11px; color: var(--text-muted); }
 
-        /* --- ТАБЛИЦА ЦЕН (ПРАЙС) --- */
-        .price-table {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px;
-        }
-        .price-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);
-            cursor: pointer; transition: background 0.2s;
-        }
+        /* --- ТАБЛИЦА ЦЕН --- */
+        .price-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; transition: background 0.2s; }
         .price-row:last-child { border-bottom: none; }
         .price-row:active { background: var(--bg-card-2); }
         .price-row-left { display: flex; align-items: center; gap: 12px; }
-        .price-icon {
-            width: 36px; height: 36px; border-radius: 10px;
-            background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center;
-            color: var(--primary); font-size: 14px; font-weight: 900;
-        }
+        .price-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center; color: var(--primary); font-size: 14px; font-weight: 900; }
         .price-info-title { font-size: 14px; font-weight: 700; color: #fff; }
         .price-info-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
         .price-val-wrap { text-align: right; }
-        .price-val-num { font-size: 15px; font-weight: 900; color: #fff; }
-        .price-val-cur { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
-        .price-fade { opacity: 0.2; transition: opacity 0.2s ease; }
+        .price-val-num { font-size: 15px; font-weight: 900; color: #fff; transition: opacity 0.2s; }
+        .price-fade { opacity: 0.2; }
 
         /* --- ПЕРЕКЛЮЧАТЕЛЬ ВАЛЮТ --- */
-        .currency-switcher {
-            display: flex; background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-md); padding: 4px; margin-bottom: 16px; position: relative;
-        }
-        .currency-switcher::before {
-            content: ''; position: absolute; top: 4px; left: 4px;
-            width: calc(33.33% - 3px); height: calc(100% - 8px);
-            background: var(--primary-grad); border-radius: 12px;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1;
-            box-shadow: 0 4px 12px rgba(115, 84, 255, 0.4);
-        }
+        .currency-switcher { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px; margin-bottom: 16px; position: relative; }
+        .currency-switcher::before { content: ''; position: absolute; top: 4px; left: 4px; width: calc(33.33% - 3px); height: calc(100% - 8px); background: var(--primary-grad); border-radius: 12px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; }
         .currency-switcher[data-active="uah"]::before { transform: translateX(100%); }
         .currency-switcher[data-active="usd"]::before { transform: translateX(200%); }
-        .currency-btn {
-            flex: 1; padding: 10px; border-radius: 12px; border: none; background: transparent;
-            color: var(--text-muted); font-weight: 800; font-size: 13px; cursor: pointer;
-            transition: color 0.3s ease; z-index: 2; position: relative;
-        }
+        .currency-btn { flex: 1; padding: 10px; border-radius: 12px; border: none; background: transparent; color: var(--text-muted); font-weight: 800; font-size: 13px; cursor: pointer; transition: color 0.3s ease; z-index: 2; position: relative; }
         .currency-btn.active { color: #fff; }
 
-        /* --- ИНФО-КАРТОЧКИ --- */
-        .info-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 20px; margin-bottom: 14px;
-        }
-        .info-title {
-            font-size: 17px; font-weight: 800; margin-bottom: 12px;
-            display: flex; align-items: center; gap: 10px; color: #fff;
-        }
-        .info-title-icon {
-            width: 32px; height: 32px; border-radius: 10px;
-            background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center;
-            color: var(--primary);
-        }
-        .info-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
-        .info-list { padding-left: 20px; margin-bottom: 10px; }
-        .info-list li { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; }
-        .info-divider { height: 1px; background: rgba(255,255,255,0.05); margin: 16px 0; }
-
-        /* --- КНОПКА ПОДДЕРЖКИ --- */
-        .support-banner {
-            display: flex; align-items: center; gap: 14px;
-            background: linear-gradient(135deg, rgba(115,84,255,0.2) 0%, rgba(115,84,255,0.05) 100%);
-            border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
-            padding: 18px; text-decoration: none; color: #fff; transition: all 0.2s;
-            margin-top: 20px;
-        }
-        .support-banner:active { transform: scale(0.98); }
-        .support-icon-wrap {
-            width: 48px; height: 48px; background: var(--primary-grad); border-radius: 14px;
-            display: flex; justify-content: center; align-items: center; flex-shrink: 0;
-        }
-        .support-text-wrap { flex: 1; }
-        .support-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-        .support-desc { font-size: 12px; color: var(--text-muted); }
-        .support-arrow { font-size: 24px; color: var(--text-muted); }
-
         /* --- КАТАЛОГ --- */
-        .catalog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .catalog-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         .catalog-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 16px; cursor: pointer;
-            transition: all 0.2s; position: relative; overflow: hidden;
-            display: flex; flex-direction: column; gap: 10px; min-height: 130px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; min-height: 80px;
         }
         .catalog-card:active { transform: scale(0.97); border-color: var(--border-strong); }
         .catalog-card.primary { background: linear-gradient(135deg, rgba(115,84,255,0.25) 0%, rgba(115,84,255,0.05) 100%); border-color: var(--border-strong); }
-        .catalog-icon {
-            width: 44px; height: 44px; border-radius: 14px;
-            background: rgba(255,255,255,0.05); display: flex; justify-content: center; align-items: center;
-            color: var(--primary);
-        }
+        .catalog-left { display: flex; align-items: center; gap: 15px; }
+        .catalog-icon { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.05); display: flex; justify-content: center; align-items: center; color: var(--primary); }
         .catalog-card.primary .catalog-icon { background: rgba(255,255,255,0.15); color: #fff; }
-        .catalog-title { font-size: 15px; font-weight: 800; color: #fff; }
-        .catalog-sub { font-size: 11px; color: var(--text-muted); }
+        .catalog-title { font-size: 17px; font-weight: 800; color: #fff; }
+        .catalog-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-        /* --- КОРЗИНА --- */
-        .cart-empty {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 60px 20px; text-align: center;
-        }
+        /* --- ИНФО И FAQ --- */
+        .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 14px; }
+        .info-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; color: #fff; }
+        .info-title-icon { width: 32px; height: 32px; border-radius: 10px; background: rgba(115, 84, 255, 0.15); display: flex; justify-content: center; align-items: center; color: var(--primary); }
+        .info-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+        .info-list { padding-left: 20px; margin-bottom: 10px; }
+        .info-list li { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; }
+        
+        .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; transition: all 0.3s; }
+        .faq-question { padding: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; font-weight: 700; color: #fff; }
+        .faq-icon { width: 20px; height: 20px; stroke: var(--primary); stroke-width: 2; fill: none; transition: transform 0.3s; }
+        .faq-answer { padding: 0 16px; max-height: 0; overflow: hidden; color: var(--text-muted); font-size: 13px; line-height: 1.5; transition: all 0.3s; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); stroke: #fff; }
+        .faq-item.active .faq-answer { padding: 0 16px 16px 16px; max-height: 200px; }
+
+        /* --- ПОДДЕРЖКА --- */
+        .support-banner { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, rgba(115,84,255,0.2) 0%, rgba(115,84,255,0.05) 100%); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; text-decoration: none; color: #fff; transition: all 0.2s; margin-top: 20px; }
+        .support-banner:active { transform: scale(0.98); }
+        .support-icon-wrap { width: 48px; height: 48px; background: var(--primary-grad); border-radius: 14px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+        .support-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+        .support-desc { font-size: 12px; color: var(--text-muted); }
+
+        /* --- КОРЗИНА И ЗАКАЗЫ --- */
+        .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; }
         .cart-empty svg { width: 60px; height: 60px; stroke: var(--text-dim); margin-bottom: 16px; }
         .cart-empty p { color: var(--text-muted); font-size: 15px; font-weight: 600; }
-
-        .cart-item {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px;
-        }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; }
         .cart-item-info h4 { font-size: 14px; color: #fff; margin-bottom: 4px; font-weight: 700; }
         .cart-item-info p { font-size: 12px; color: var(--primary); font-weight: 700; }
-        .btn-delete-item {
-            background: rgba(255, 74, 34, 0.1); border: 1px solid rgba(255, 74, 34, 0.3);
-            color: var(--accent); width: 36px; height: 36px; border-radius: 10px;
-            display: flex; justify-content: center; align-items: center;
-            cursor: pointer; transition: all 0.2s;
-        }
-        .btn-delete-item:active { transform: scale(0.9); }
-
-        .btn-checkout {
-            background: var(--accent-grad); color: #fff; border: none;
-            padding: 16px; border-radius: var(--radius-md); font-size: 16px; font-weight: 900;
-            width: 100%; cursor: pointer; margin-top: 20px;
-            box-shadow: 0 8px 24px rgba(255, 74, 34, 0.35);
-            transition: transform 0.1s;
-        }
+        .btn-delete-item { background: rgba(255, 74, 34, 0.1); border: 1px solid rgba(255, 74, 34, 0.3); color: var(--accent); width: 36px; height: 36px; border-radius: 10px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .btn-checkout { background: var(--accent-grad); color: #fff; border: none; padding: 16px; border-radius: var(--radius-md); font-size: 16px; font-weight: 900; width: 100%; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 24px rgba(255, 74, 34, 0.35); }
         .btn-checkout:active { transform: scale(0.97); }
 
         /* --- НИЖНЕЕ МЕНЮ --- */
-        .bottom-nav {
-            position: fixed; bottom: 12px; left: 12px; right: 12px;
-            background: rgba(22, 21, 37, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            display: flex; justify-content: space-around; padding: 10px 8px;
-            border-radius: 22px; border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 100;
-        }
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            color: var(--text-dim); font-size: 10px; font-weight: 700;
-            cursor: pointer; transition: 0.2s; width: 56px; position: relative; padding: 4px;
-        }
-        .nav-icon-wrap {
-            width: 36px; height: 36px; display: flex; justify-content: center; align-items: center;
-            border-radius: 12px; transition: 0.2s;
-        }
+        .bottom-nav { position: fixed; bottom: 12px; left: 12px; right: 12px; background: rgba(22, 21, 37, 0.95); backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 10px 8px; border-radius: 22px; border: 1px solid var(--border); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-dim); font-size: 10px; font-weight: 700; cursor: pointer; width: 56px; position: relative; padding: 4px; }
+        .nav-icon-wrap { width: 36px; height: 36px; display: flex; justify-content: center; align-items: center; border-radius: 12px; transition: 0.2s; }
         .nav-item .svg-icon { width: 20px; height: 20px; stroke: var(--text-dim); }
         .nav-item.active { color: #fff; }
-        .nav-item.active .nav-icon-wrap { background: var(--primary-grad); box-shadow: 0 4px 12px rgba(115,84,255,0.4); }
+        .nav-item.active .nav-icon-wrap { background: var(--primary-grad); }
         .nav-item.active .svg-icon { stroke: #fff; }
-
-        .cart-badge {
-            position: absolute; top: 0; right: 6px; background: var(--accent); color: white;
-            font-size: 9px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 8px;
-            display: flex; justify-content: center; align-items: center; padding: 0 4px;
-            box-shadow: 0 0 8px rgba(255,74,34,0.8); display: none;
-        }
+        .cart-badge { position: absolute; top: 0; right: 6px; background: var(--accent); color: white; font-size: 9px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 8px; display: none; justify-content: center; align-items: center; padding: 0 4px; }
 
         .tab-content { display: none; position: relative; z-index: 1; }
         .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- МОДАЛЬНЫЕ ОКНА --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
-            display: none; justify-content: center; align-items: center; z-index: 600;
-        }
+        /* --- МОДАЛКИ --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 600; }
         .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
-        .modal-content {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 24px;
-            width: 90%; max-width: 340px; text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-        }
-        .modal-icon { width: 50px; height: 50px; stroke: var(--primary); stroke-width: 1.5; fill: none; margin-bottom: 16px; }
+        .modal-content { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; width: 90%; max-width: 340px; text-align: center; }
         .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 18px; color: #fff; line-height: 1.3; }
-        .modal-input {
-            width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-            color: #fff; padding: 15px; border-radius: var(--radius-sm); font-size: 18px;
-            text-align: center; margin-bottom: 18px; outline: none; font-weight: 700;
-        }
-        .modal-input:focus { border-color: var(--primary); }
+        .modal-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: #fff; padding: 15px; border-radius: var(--radius-sm); font-size: 18px; text-align: center; margin-bottom: 18px; outline: none; font-weight: 700; }
         .modal-actions { display: flex; gap: 10px; }
-        .modal-btn {
-            flex: 1; padding: 14px; border-radius: var(--radius-sm);
-            font-size: 14px; font-weight: 800; cursor: pointer; border: none;
-            transition: transform 0.1s;
-        }
+        .modal-btn { flex: 1; padding: 14px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 800; cursor: pointer; border: none; }
         .modal-btn:active { transform: scale(0.95); }
         .btn-cancel { background: var(--bg-input); color: var(--text-muted); }
-        .btn-confirm { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 15px rgba(255,74,34,0.3); }
+        .btn-confirm { background: var(--accent-grad); color: #fff; }
 
         /* --- КАРТА --- */
-        .fullscreen-map {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg-main); z-index: 500; display: none; flex-direction: column; overflow: hidden;
-        }
+        .fullscreen-map { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-main); z-index: 500; display: none; flex-direction: column; overflow: hidden; }
         .fullscreen-map.active { display: flex; animation: fadeIn 0.4s ease; }
-        .map-background {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background:
-                radial-gradient(circle at 30% 30%, rgba(115, 84, 255, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 70% 70%, rgba(255, 74, 34, 0.15) 0%, transparent 40%),
-                var(--bg-main);
-            z-index: 1;
-        }
-        .map-close-btn {
-            position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            color: #fff; font-size: 20px; cursor: pointer; z-index: 10;
-        }
-        .map-title-fullscreen {
-            position: absolute; top: 30px; left: 20px; font-size: 22px; font-weight: 900;
-            color: #fff; z-index: 10;
-        }
-        .map-point {
-            position: absolute; width: 24px; height: 24px;
-            background: rgba(115, 84, 255, 0.5); border: 2px solid var(--primary);
-            border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 20px rgba(115, 84, 255, 0.8);
-            transition: all 0.3s ease; z-index: 5; animation: pulsePoint 2s infinite;
-        }
-        @keyframes pulsePoint {
-            0% { box-shadow: 0 0 0 0 rgba(115, 84, 255, 0.7); }
-            70% { box-shadow: 0 0 0 20px rgba(115, 84, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(115, 84, 255, 0); }
-        }
+        .map-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, rgba(115, 84, 255, 0.25) 0%, transparent 40%), radial-gradient(circle at 70% 70%, rgba(255, 74, 34, 0.15) 0%, transparent 40%), var(--bg-main); z-index: 1; }
+        .map-close-btn { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 20px; cursor: pointer; z-index: 10; }
+        .map-title-fullscreen { position: absolute; top: 30px; left: 20px; font-size: 22px; font-weight: 900; color: #fff; z-index: 10; }
+        .map-point { position: absolute; width: 24px; height: 24px; background: rgba(115, 84, 255, 0.5); border: 2px solid var(--primary); border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; transform: translate(-50%, -50%); box-shadow: 0 0 20px rgba(115, 84, 255, 0.8); z-index: 5; animation: pulsePoint 2s infinite; }
+        @keyframes pulsePoint { 0% { box-shadow: 0 0 0 0 rgba(115, 84, 255, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(115, 84, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(115, 84, 255, 0); } }
         .map-point::after { content: ''; width: 8px; height: 8px; background: #fff; border-radius: 50%; }
-        .map-point-label {
-            position: absolute; top: 32px; left: 50%; transform: translateX(-50%);
-            white-space: nowrap; font-size: 12px; font-weight: 800; color: #fff;
-            background: rgba(10, 9, 21, 0.9); padding: 4px 12px; border-radius: 8px;
-            border: 1px solid var(--border-strong); pointer-events: none;
-        }
+        .map-point-label { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 800; color: #fff; background: rgba(10, 9, 21, 0.9); padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border-strong); pointer-events: none; }
 
-        /* --- ТОСТ --- */
-        .toast {
-            position: fixed; bottom: 100px; left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: var(--bg-card); border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm); padding: 12px 20px; color: #fff;
-            font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            z-index: 800; opacity: 0; pointer-events: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex; align-items: center; gap: 10px; white-space: nowrap;
-        }
+        /* --- ТОСТ И УСПЕХ --- */
+        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 12px 20px; color: #fff; font-size: 13px; font-weight: 700; z-index: 800; opacity: 0; pointer-events: none; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .toast svg { width: 18px; height: 18px; stroke: var(--success); }
-
-        /* --- УСПЕХ --- */
-        .success-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px);
-            display: none; justify-content: center; align-items: center; z-index: 700;
-        }
+        
+        .success-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 700; }
         .success-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
-        .success-box {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 32px 24px; width: 90%; max-width: 320px;
-            text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-        }
+        .success-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 24px; width: 90%; max-width: 320px; text-align: center; }
         .checkmark-container { width: 80px; height: 80px; margin: 0 auto 20px; position: relative; }
-        .checkmark-circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 3; stroke-miterlimit: 10; stroke: var(--primary); fill: none; animation: stroke 0.6s forwards; }
-        .checkmark-bg { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 3; stroke-miterlimit: 10; stroke: var(--primary); fill: rgba(115, 84, 255, 0.1); animation: stroke 0.6s forwards; }
-        .checkmark-check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; stroke-width: 4; stroke: var(--success); fill: none; animation: stroke 0.3s 0.6s forwards; }
+        .checkmark-circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 3; stroke: var(--primary); fill: none; animation: stroke 0.6s forwards; }
+        .checkmark-bg { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 3; stroke: var(--primary); fill: rgba(115, 84, 255, 0.1); animation: stroke 0.6s forwards; }
+        .checkmark-check { stroke-dasharray: 48; stroke-dashoffset: 48; stroke-width: 4; stroke: var(--success); fill: none; animation: stroke 0.3s 0.6s forwards; }
         @keyframes stroke { 100% { stroke-dashoffset: 0; } }
         .success-title { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 10px; }
         .success-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 25px; }
         .btn-close-success { background: var(--bg-input); border: 1px solid var(--border); color: #fff; padding: 14px 20px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; width: 100%; cursor: pointer; }
 
-        /* --- FLY TO CART ANIMATION --- */
-        .fly-item {
-            position: fixed; z-index: 9999; pointer-events: none;
-            background: var(--accent-grad); border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(255,74,34,0.6);
-            transition: all 0.7s cubic-bezier(0.5, -0.5, 0.5, 1.5);
-        }
+        /* --- FLY --- */
+        .fly-item { position: fixed; z-index: 9999; pointer-events: none; background: var(--accent-grad); border-radius: 12px; transition: all 0.7s cubic-bezier(0.5, -0.5, 0.5, 1.5); }
     </style>
 </head>
 <body>
 
     <div class="bg-glow"></div>
 
-    <!-- ШАПКА -->
     <div class="top-bar">
         <div class="logo" onclick="switchTab('home', document.getElementById('nav-home'))">
             <span class="one">ONE</span><span class="boost">BOOST</span>
@@ -461,41 +276,37 @@
         </a>
     </div>
 
-    <!-- ВКЛАДКА: ГЛАВНАЯ -->
+    <!-- ГЛАВНАЯ -->
     <div id="tab-home" class="tab-content active">
         <div class="hero-banner">
-            <div class="hero-badge">🔥 Грандиозная раздача</div>
-            <div class="hero-title">Твой буст<br>в Arena Breakout</div>
-            <div class="hero-desc">Быстро, безопасно и с гарантией. Выбери свой буст прямо сейчас.</div>
-            <button class="hero-cta" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">Забрать подарки</button>
+            <div class="hero-title">Приветствуем в<br>ONEBOOST!</div>
+            <div class="hero-desc">Твой надежный проводник в мир Arena Breakout. Быстро, безопасно и с гарантией.</div>
+            <button class="hero-cta" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">Перейти в каталог</button>
         </div>
 
         <div class="section-header">
             <div class="section-title">Хиты продаж</div>
             <div class="section-link" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">Все →</div>
         </div>
-        
-        <div class="hits-grid" id="hits-slider">
-            <!-- Сюда вставим карточки через JS -->
-        </div>
+        <div class="hits-grid" id="hits-slider"></div>
 
-        <div class="section-header" style="margin-top: 32px;">
+        <div class="section-header">
             <div class="section-title">Популярные услуги</div>
         </div>
         <div class="quick-actions">
-            <div class="qa-card" onclick="showPrice('boost')">
+            <div class="qa-card" onclick="switchTab('catalog', document.getElementById('nav-catalog')); setTimeout(()=>showPrice('boost'), 100);">
                 <div class="qa-icon"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
                 <div class="qa-title">Буст</div>
                 <div class="qa-sub">Быстрый фарм коинов</div>
             </div>
-            <div class="qa-card" onclick="showPrice('coop')">
+            <div class="qa-card" onclick="switchTab('catalog', document.getElementById('nav-catalog')); setTimeout(()=>showPrice('coop'), 100);">
                 <div class="qa-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
                 <div class="qa-title">Сопровождение</div>
                 <div class="qa-sub">Играем в команде</div>
             </div>
         </div>
 
-        <div class="section-header" style="margin-top: 32px;">
+        <div class="section-header">
             <div class="section-title">Частые вопросы</div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
@@ -506,95 +317,100 @@
             <div class="faq-question">Когда исполнитель получает деньги? <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
             <div class="faq-answer">Только после того, как вы подтвердите выполнение заказа.</div>
         </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Какое время выполнения? <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="faq-answer">Зависит от объема. Чем больше коинов, тем дольше. Стараемся делать максимально быстро.</div>
+        </div>
 
         <a href="https://t.me/Oneboostmanager" target="_blank" class="support-banner">
-            <div class="support-icon-wrap">
-                <svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </div>
-            <div class="support-text-wrap">
-                <div class="support-title">Поддержка 24/7</div>
-                <div class="support-desc">Обратитесь к нам, если есть вопросы</div>
-            </div>
-            <div class="support-arrow">›</div>
+            <div class="support-icon-wrap"><svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></div>
+            <div style="flex:1;"><div class="support-title">Остались вопросы?</div><div class="support-desc">Напишите нам, мы поможем</div></div>
+            <div style="font-size:24px; color:var(--text-muted);">›</div>
         </a>
     </div>
 
-    <!-- ВКЛАДКА: КАТАЛОГ -->
+    <!-- КАТАЛОГ -->
     <div id="tab-catalog" class="tab-content">
         <div id="catalog-start">
             <h2 class="section-title" style="margin-bottom: 16px;">Выберите категорию</h2>
             <div class="catalog-grid">
                 <div class="catalog-card primary" onclick="showPrice('boost')">
-                    <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
-                    <div class="catalog-title">Буст</div>
-                    <div class="catalog-sub">Быстрый фарм</div>
+                    <div class="catalog-left">
+                        <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                        <div><div class="catalog-title">Буст</div><div class="catalog-sub">Быстрое выполнение заказов</div></div>
+                    </div>
+                    <div style="font-size:24px; color:var(--text-muted);">›</div>
                 </div>
                 <div class="catalog-card" onclick="showPrice('coop')">
-                    <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-                    <div class="catalog-title">Сопровождение</div>
-                    <div class="catalog-sub">Играем в команде</div>
+                    <div class="catalog-left">
+                        <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                        <div><div class="catalog-title">Сопровождение</div><div class="catalog-sub">Играем в одной команде</div></div>
+                    </div>
+                    <div style="font-size:24px; color:var(--text-muted);">›</div>
                 </div>
                 <div class="catalog-card" onclick="openFullScreenMap()">
-                    <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></div>
-                    <div class="catalog-title">Карты</div>
-                    <div class="catalog-sub">Выбор локации</div>
+                    <div class="catalog-left">
+                        <div class="catalog-icon"><svg class="svg-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></div>
+                        <div><div class="catalog-title">Сопровождение по картам</div><div class="catalog-sub">Выбери конкретную локацию</div></div>
+                    </div>
+                    <div style="font-size:24px; color:var(--text-muted);">›</div>
                 </div>
             </div>
         </div>
 
+        <!-- ПРАЙС БУСТ -->
         <div id="price-boost" class="price-view" style="display: none;">
-            <div class="back-btn" onclick="closePrice()">← Назад в каталог</div>
-            <div class="price-title" style="font-size: 24px; font-weight: 900; margin-bottom: 16px;">Буст</div>
+            <div class="back-btn" onclick="closePrice()" style="display:inline-flex; align-items:center; gap:8px; background:var(--bg-card); border:1px solid var(--border); padding:8px 16px; border-radius:12px; color:var(--primary); font-size:14px; font-weight:700; cursor:pointer; margin-bottom:20px;">← Назад в каталог</div>
+            <div class="price-title" style="font-size: 24px; font-weight: 900; margin-bottom: 16px;">Прайс: Буст</div>
             
             <div class="currency-switcher" id="curr-switcher-boost" data-active="rub">
                 <button class="currency-btn active" onclick="changeCurrency('rub', this, 'curr-switcher-boost')">₽ RUB</button>
                 <button class="currency-btn" onclick="changeCurrency('uah', this, 'curr-switcher-boost')">₴ UAH</button>
                 <button class="currency-btn" onclick="changeCurrency('usd', this, 'curr-switcher-boost')">$ USD</button>
             </div>
-
-            <div class="price-table" id="boost-table">
-                <!-- Таблица заполнится JS -->
-            </div>
+            <div class="price-table" id="boost-table"></div>
+            <button class="btn-checkout" style="background:var(--bg-card); border:1px solid var(--border); color:#fff; box-shadow:none;" onclick="openModal('Буст')">Мне нужно другое количество</button>
         </div>
 
+        <!-- ПРАЙС СОПРОВОЖДЕНИЕ -->
         <div id="price-coop" class="price-view" style="display: none;">
-            <div class="back-btn" onclick="closePrice()">← Назад в каталог</div>
-            <div class="price-title" style="font-size: 24px; font-weight: 900; margin-bottom: 16px;">Сопровождение</div>
+            <div class="back-btn" onclick="closePrice()" style="display:inline-flex; align-items:center; gap:8px; background:var(--bg-card); border:1px solid var(--border); padding:8px 16px; border-radius:12px; color:var(--primary); font-size:14px; font-weight:700; cursor:pointer; margin-bottom:20px;">← Назад в каталог</div>
+            <div class="price-title" style="font-size: 24px; font-weight: 900; margin-bottom: 16px;">Прайс: Сопровождение</div>
             
             <div class="currency-switcher" id="curr-switcher-coop" data-active="rub">
                 <button class="currency-btn active" onclick="changeCurrency('rub', this, 'curr-switcher-coop')">₽ RUB</button>
                 <button class="currency-btn" onclick="changeCurrency('uah', this, 'curr-switcher-coop')">₴ UAH</button>
                 <button class="currency-btn" onclick="changeCurrency('usd', this, 'curr-switcher-coop')">$ USD</button>
             </div>
-
-            <div class="price-table" id="coop-table">
-                <!-- Таблица заполнится JS -->
-            </div>
+            <div class="price-table" id="coop-table"></div>
+            <button class="btn-checkout" style="background:var(--bg-card); border:1px solid var(--border); color:#fff; box-shadow:none;" onclick="openModal('Сопровождение')">Мне нужно другое количество</button>
         </div>
     </div>
 
-    <!-- ВКЛАДКА: ИНФО -->
+    <!-- ИНФО -->
     <div id="tab-info" class="tab-content">
         <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">ЧТО ТАКОЕ БУСТ И СОПРОВОЖДЕНИЕ?</h2>
         <div class="info-card">
             <div class="info-title"><div class="info-title-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Сопровождение</div>
-            <div class="info-text">Сопровождения — не запрещённая пользовательским соглашением Arena Breakout Mobile услуга.</div>
+            <div class="info-text">Сопровождения — не запрещённая пользовательским соглашением Arena Breakout Mobile услуга. Выполняется она подобным образом:</div>
             <ul class="info-list">
-                <li>Вы входите в команду с нашими исполнителями, они дают Вам вещей.</li>
-                <li>Вы прячетесь и ожидаете — исполнители уничтожают всех и приносят лут.</li>
+                <li><b>1.</b> Вы входите в команду с нашими исполнителями, они через одолжение дают Вам вещей, чтобы Вам хватило стоимости снаряжения для входа в игру.</li>
+                <li><b>2.</b> Вы входите в игру и просто прячетесь и ожидаете — попивая чай, наши исполнители уничтожат для Вас всех на сервере, а после принесут Вам лучший лут.</li>
+                <li><b>3.</b> Если заказ объёмный, и Вы желаете за короткий период времени получить зафиксированный со стороны сервиса гарант, а всё, что ниже гаранта, превратится в бонус.</li>
             </ul>
         </div>
         <div class="info-card">
             <div class="info-title"><div class="info-title-icon"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>Буст</div>
-            <div class="info-text">Бусты — услуга, при которой исполнители заходят на ваш аккаунт.</div>
+            <div class="info-text">Бусты — это услуга, при которой наши исполнители заходят на ваш игровой аккаунт и выполняют всю работу за вас:</div>
             <ul class="info-list">
-                <li>Вы передаете данные для входа менеджеру (конфиденциально).</li>
-                <li>Топовые игроки играют вместо вас.</li>
+                <li><b>1.</b> Вы передаете нам данные для входа нашему менеджеру. Мы гарантируем полную конфиденциальность.</li>
+                <li><b>2.</b> Наши топовые игроки заходят на ваш аккаунт и играют вместо вас, выполняя заказы на нужное количество коинов.</li>
+                <li><b>3.</b> Вам не нужно ничего делать — просто ждите.</li>
             </ul>
         </div>
     </div>
 
-    <!-- ВКЛАДКА: КОРЗИНА -->
+    <!-- КОРЗИНА -->
     <div id="tab-cart" class="tab-content">
         <h2 class="section-title">Корзина</h2>
         <div id="cart-items-container" style="margin-top: 16px;"></div>
@@ -605,12 +421,14 @@
         <button id="checkout-btn" class="btn-checkout" style="display: none;" onclick="openCheckoutConfirm()">Оформить заказ</button>
     </div>
 
-    <!-- ВКЛАДКА: ЗАКАЗЫ -->
+    <!-- ЗАКАЗЫ -->
     <div id="tab-orders" class="tab-content">
-        <h2 class="section-title">Мои заказы</h2>
+        <h2 class="section-title">Мои заказы (из приложения)</h2>
         <div id="orders-list-container" style="margin-top: 16px;"></div>
         <div id="orders-empty" class="cart-empty" style="display: none;">
-            <p>У вас пока нет заказов из приложения</p>
+            <svg class="svg-icon" viewBox="0 0 24 24" style="width: 50px; height: 50px; margin-bottom: 20px; stroke: var(--text-dim);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <p style="font-size: 15px; color: var(--text-main);">У вас пока нет заказов из приложения</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 10px; max-width: 250px;">Заказы, сделанные через кнопки в боте, смотрите в разделе «Мои заказы» в самом боте.</p>
         </div>
     </div>
 
@@ -652,11 +470,12 @@
         <div class="map-point" style="top: 40%; left: 80%;" onclick="openMapPoint('Телецентр', 'Запретная зона', 350)"><div class="map-point-label">Телецентр</div></div>
     </div>
 
-    <!-- МОДАЛЬНЫЕ ОКНА -->
+    <!-- МОДАЛКИ -->
     <div class="modal-overlay" id="mapModal">
         <div class="modal-content">
             <div class="modal-title" id="mapModalTitle">Название карты</div>
-            <div style="font-size: 18px; color: var(--primary); font-weight: 900; margin-bottom: 8px;" id="mapModalPrice">350 ₽</div>
+            <div style="font-size: 15px; color: var(--primary); font-weight: 700; margin-bottom: 5px;" id="mapModalPrice">350 ₽</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Гарантированный вынос от 1.5 млн коинов</div>
             <div class="modal-actions">
                 <button class="modal-btn btn-cancel" onclick="closeMapModal()">Отмена</button>
                 <button class="modal-btn btn-confirm" onclick="confirmMapPoint()">Добавить</button>
@@ -664,13 +483,23 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="customModal">
+    <div class="modal-overlay" id="customModal" onclick="closeModalOnOverlay(event)">
         <div class="modal-content">
             <div class="modal-title" id="modalTitle">Введите количество миллионов</div>
             <input type="number" id="customAmountInput" class="modal-input" placeholder="Например: 15" min="1">
             <div class="modal-actions">
                 <button class="modal-btn btn-cancel" onclick="closeModal()">Отмена</button>
                 <button class="modal-btn btn-confirm" onclick="submitCustomOrder()">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmAddModal">
+        <div class="modal-content">
+            <div class="modal-title" id="confirmAddTitle">Добавить в корзину?</div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="cancelAdd()">Отмена</button>
+                <button class="modal-btn btn-confirm" onclick="confirmAdd()">Да, добавить</button>
             </div>
         </div>
     </div>
@@ -706,9 +535,6 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. ИНИЦИАЛИЗАЦИЯ И ДАННЫЕ
-        // ==========================================
         var tg = window.Telegram ? window.Telegram.WebApp : null;
         if (tg) { tg.ready(); tg.expand(); if (tg.setHeaderColor) tg.setHeaderColor('#0A0915'); if (tg.setBackgroundColor) tg.setBackgroundColor('#0A0915'); }
 
@@ -718,13 +544,12 @@
         };
         
         const HITS = [
-            { id: 'b10', name: 'Буст 10 млн', price: '2 200 ₽', type: 'Буст', m: '10 млн', badge: 'ХИТ' },
-            { id: 'c5', name: 'Сопровождение 5 млн', price: '1 300 ₽', type: 'Сопровождение', m: '5 млн', badge: 'ХИТ' },
-            { id: 'b50', name: 'Буст 50 млн', price: '10 600 ₽', type: 'Буст', m: '50 млн', badge: '' },
-            { id: 'f1', name: 'Запретная зона', price: '2 499 ₽', type: 'Рейд (Ферма)', m: '1 игра', badge: 'NEW' }
+            { name: 'Буст 10 млн', price: '2 200 ₽', type: 'Буст', m: '10 млн', badge: 'ХИТ' },
+            { name: 'Сопровождение 5 млн', price: '1 300 ₽', type: 'Сопровождение', m: '5 млн', badge: 'ХИТ' },
+            { name: 'Буст 50 млн', price: '10 600 ₽', type: 'Буст', m: '50 млн', badge: '' },
+            { name: 'Запретная зона', price: '2 499 ₽', type: 'Рейд (Ферма)', m: '1 игра', badge: 'NEW' }
         ];
 
-        // Отрисовка карточек хитов
         const hitsContainer = document.getElementById('hits-slider');
         HITS.forEach(hit => {
             const card = document.createElement('div');
@@ -739,41 +564,25 @@
             hitsContainer.appendChild(card);
         });
 
-        // ==========================================
-        // 2. НАВИГАЦИЯ И ТАБЫ
-        // ==========================================
         function switchTab(tabName, element) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            
             const activeTab = document.getElementById('tab-' + tabName);
             if (activeTab) activeTab.classList.add('active');
-            
             if (element) element.classList.add('active');
-            else {
-                const navItems = document.querySelectorAll('.nav-item');
-                const index = ['home', 'catalog', 'cart', 'orders', 'info'].indexOf(tabName);
-                if (index !== -1 && navItems[index]) navItems[index].classList.add('active');
-            }
-
             if (tabName === 'catalog') closePrice();
             if (tabName === 'orders') renderOrders();
             if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
-        // ==========================================
-        // 3. КАТАЛОГ (ПРАЙС-ЛИСТ)
-        // ==========================================
         function showPrice(type) {
             document.getElementById('catalog-start').style.display = 'none';
             document.getElementById('price-' + type).style.display = 'block';
-            
             if (!document.getElementById(type + '-table').hasChildNodes()) {
                 renderPriceTable(type);
                 animateNumbers(document.getElementById(type + '-table'), 'rub');
             }
         }
-
         function closePrice() {
             document.getElementById('catalog-start').style.display = 'block';
             document.querySelectorAll('.price-view').forEach(el => el.style.display = 'none');
@@ -782,16 +591,10 @@
         function renderPriceTable(type) {
             const table = document.getElementById(type + '-table');
             const data = PRICES[type];
-            
             data.forEach((item, index) => {
                 const row = document.createElement('div');
                 row.className = 'price-row';
-                row.onclick = () => addToCart(type === 'boost' ? 'Буст' : 'Сопровождение', item.m + ' млн', event);
-                
-                const num = document.createElement('div');
-                num.className = 'price-val-num';
-                num.innerHTML = `<span class="price-fade-anim" data-rub="${item.rub}" data-uah="${item.uah}" data-usd="${item.usd}">0</span>`;
-                
+                row.onclick = (e) => addToCart(type === 'boost' ? 'Буст' : 'Сопровождение', item.m + ' млн', e);
                 row.innerHTML = `
                     <div class="price-row-left">
                         <div class="price-icon">${item.m}M</div>
@@ -800,25 +603,20 @@
                             <div class="price-info-sub">Гарант качества</div>
                         </div>
                     </div>
-                    <div class="price-val-wrap"></div>
+                    <div class="price-val-wrap">
+                        <div class="price-val-num"><span class="price-fade-anim" data-rub="${item.rub}" data-uah="${item.uah}" data-usd="${item.usd}">0</span></div>
+                    </div>
                 `;
-                
-                row.querySelector('.price-val-wrap').appendChild(num);
                 table.appendChild(row);
             });
         }
 
-        // ==========================================
-        // 4. ВАЛЮТА И «ЖИВЫЕ ЦИФРЫ»
-        // ==========================================
         function changeCurrency(currency, btn, switcherId) {
             document.querySelectorAll('#' + switcherId + ' .currency-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById(switcherId).setAttribute('data-active', currency);
-            
             const activeView = document.querySelector('.price-view[style*="display: block"]');
             if (activeView) animateNumbers(activeView, currency);
-            
             if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         }
 
@@ -827,51 +625,29 @@
             elements.forEach(el => {
                 const target = parseInt(el.getAttribute('data-' + currency));
                 const current = parseInt(el.innerText.replace(/\D/g, '')) || 0;
-                
-                // Анимация набегания цифр
-                let start = current;
-                let end = target;
-                let duration = 600; // ms
-                let startTime = null;
-
+                let start = current, end = target, duration = 600, startTime = null;
                 function step(timestamp) {
                     if (!startTime) startTime = timestamp;
                     let progress = Math.min((timestamp - startTime) / duration, 1);
-                    // Ease out cubic
                     let easeOut = 1 - Math.pow(1 - progress, 3);
                     let val = Math.floor(start + (end - start) * easeOut);
-                    
                     let suffix = currency === 'rub' ? ' ₽' : (currency === 'uah' ? ' ₴' : ' $');
                     el.innerText = val.toLocaleString('ru-RU') + suffix;
-                    
-                    if (progress < 1) {
-                        window.requestAnimationFrame(step);
-                    } else {
-                        el.innerText = end.toLocaleString('ru-RU') + suffix;
-                    }
+                    if (progress < 1) window.requestAnimationFrame(step);
+                    else el.innerText = end.toLocaleString('ru-RU') + suffix;
                 }
                 window.requestAnimationFrame(step);
             });
         }
 
-        // ==========================================
-        // 5. КОРЗИНА (ЛОГИКА + FLY ANIMATION)
-        // ==========================================
         let cart = JSON.parse(localStorage.getItem('oneboost_cart') || '[]');
         
         function addToCart(service, amount, event) {
-            if (cart.length >= 5) {
-                showToast('Максимум 5 позиций в корзине');
-                return;
-            }
-
-            // Анимация улетания
+            if (cart.length >= 5) { showToast('Максимум 5 позиций в корзине'); return; }
             if (event) createFlyAnimation(event);
-
             cart.push({ service: service, amount: amount });
             localStorage.setItem('oneboost_cart', JSON.stringify(cart));
             updateCartUI();
-            
             if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
             showToast('Добавлено: ' + service);
         }
@@ -879,29 +655,19 @@
         function createFlyAnimation(event) {
             const btn = event.currentTarget;
             if (!btn) return;
-            
             const rect = btn.getBoundingClientRect();
             const cartIcon = document.querySelector('.nav-item#nav-cart .nav-icon-wrap');
             if (!cartIcon) return;
             const cartRect = cartIcon.getBoundingClientRect();
-
             const fly = document.createElement('div');
             fly.className = 'fly-item';
-            fly.style.width = rect.width + 'px';
-            fly.style.height = rect.height + 'px';
-            fly.style.left = rect.left + 'px';
-            fly.style.top = rect.top + 'px';
-            fly.style.borderRadius = '10px';
+            fly.style.width = rect.width + 'px'; fly.style.height = rect.height + 'px';
+            fly.style.left = rect.left + 'px'; fly.style.top = rect.top + 'px';
             document.body.appendChild(fly);
-
-            // Force reflow
             fly.offsetWidth;
-
             fly.style.left = cartRect.left + (cartRect.width - rect.width) / 2 + 'px';
             fly.style.top = cartRect.top + (cartRect.height - rect.height) / 2 + 'px';
-            fly.style.transform = 'scale(0.1)';
-            fly.style.opacity = '0';
-
+            fly.style.transform = 'scale(0.1)'; fly.style.opacity = '0';
             setTimeout(() => fly.remove(), 700);
         }
 
@@ -911,30 +677,18 @@
             const checkoutBtn = document.getElementById('checkout-btn');
             const badge = document.getElementById('cart-badge');
             if (!container) return;
-            
             container.innerHTML = '';
-
             if (cart.length === 0) {
-                emptyState.style.display = 'flex';
-                checkoutBtn.style.display = 'none';
-                badge.style.display = 'none';
+                emptyState.style.display = 'flex'; checkoutBtn.style.display = 'none'; badge.style.display = 'none';
             } else {
-                emptyState.style.display = 'none';
-                checkoutBtn.style.display = 'block';
-                badge.style.display = 'flex';
-                badge.innerText = cart.length;
-
+                emptyState.style.display = 'none'; checkoutBtn.style.display = 'block';
+                badge.style.display = 'flex'; badge.innerText = cart.length;
                 cart.forEach((item, index) => {
                     const div = document.createElement('div');
                     div.className = 'cart-item';
                     div.innerHTML = `
-                        <div class="cart-item-info">
-                            <h4>${item.service}</h4>
-                            <p>${item.amount}</p>
-                        </div>
-                        <button class="btn-delete-item" onclick="removeFromCart(${index})">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                        </button>
+                        <div class="cart-item-info"><h4>${item.service}</h4><p>${item.amount}</p></div>
+                        <button class="btn-delete-item" onclick="removeFromCart(${index})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                     `;
                     container.appendChild(div);
                 });
@@ -948,18 +702,12 @@
             if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
-        // ==========================================
-        // 6. ОФОРМЛЕНИЕ ЗАКАЗА
-        // ==========================================
         function openCheckoutConfirm() {
             if (cart.length === 0) return;
             document.getElementById('checkoutConfirmTitle').innerText = `Оформить заказ на ${cart.length} позиций?`;
             document.getElementById('checkoutConfirmModal').classList.add('active');
         }
-
-        function closeCheckoutConfirm() {
-            document.getElementById('checkoutConfirmModal').classList.remove('active');
-        }
+        function closeCheckoutConfirm() { document.getElementById('checkoutConfirmModal').classList.remove('active'); }
 
         function confirmCheckout() {
             closeCheckoutConfirm();
@@ -968,19 +716,15 @@
             const firstName = userData ? userData.first_name : "Неизвестно";
             const username = userData && userData.username ? "@" + userData.username : "Нет ника";
             if (!userId) { alert("Ошибка: не удалось определить пользователя."); return; }
-            
             const profileLink = '<a href="tg://user?id=' + userId + '">' + firstName + '</a>';
             let orderListText = "";
             cart.forEach((item, index) => { orderListText += (index + 1) + ". " + item.service + " — " + item.amount + "\n"; });
-            
             let orderText = "⚠️ <b>Новый заказ!</b> (из Mini App)\n\n";
             orderText += "👤 Клиент: " + profileLink + " (" + username + ")\n";
             orderText += "🆔 ID: <code>" + userId + "</code>\n\n";
             orderText += "📦 <b>Состав заказа:</b>\n" + orderListText;
-            
             const BOT_TOKEN = "8955036904:AAHreoAUEw-CXmsSvYxeCR2CPMVX5fOMAEU";
             const GROUP_ID = "-1004358524484";
-            
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ chat_id: GROUP_ID, text: orderText, parse_mode: "HTML" })
@@ -989,14 +733,8 @@
             .then(data => {
                 if (data.ok) {
                     let savedOrders = JSON.parse(localStorage.getItem('my_orders_list') || '[]');
-                    savedOrders.push({
-                        id: data.result.message_id,
-                        number: savedOrders.length + 1,
-                        items: cart.map(i => i.service + " (" + i.amount + ")").join(", "),
-                        status: "active"
-                    });
+                    savedOrders.push({ id: data.result.message_id, number: savedOrders.length + 1, items: cart.map(i => i.service + " (" + i.amount + ")").join(", "), status: "active" });
                     localStorage.setItem('my_orders_list', JSON.stringify(savedOrders));
-                    
                     document.getElementById('successModal').classList.add('active');
                     cart = []; localStorage.setItem('oneboost_cart', JSON.stringify(cart)); updateCartUI();
                     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
@@ -1010,15 +748,11 @@
             switchTab('home', document.getElementById('nav-home'));
         }
 
-        // ==========================================
-        // 7. ЛОГИКА ЗАКАЗОВ
-        // ==========================================
         function renderOrders() {
             const container = document.getElementById('orders-list-container');
             const emptyState = document.getElementById('orders-empty');
             const savedOrders = JSON.parse(localStorage.getItem('my_orders_list') || '[]');
             container.innerHTML = '';
-
             if (savedOrders.length === 0) {
                 emptyState.style.display = 'flex';
             } else {
@@ -1028,7 +762,6 @@
                     div.className = 'cart-item'; div.style.flexDirection = 'column'; div.style.alignItems = 'flex-start';
                     const statusColor = order.status === 'active' ? 'var(--primary)' : 'var(--success)';
                     const statusText = order.status === 'active' ? 'В обработке' : 'Выполнен';
-                    
                     div.innerHTML = `
                         <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
                             <h4 style="color:#fff; font-size:15px;">Заказ #${order.number}</h4>
@@ -1050,13 +783,11 @@
             const GROUP_ID = "-1004358524484";
             const url = `https://api.telegram.org/bot${BOT_TOKEN}`;
             let savedOrders = JSON.parse(localStorage.getItem('my_orders_list') || '[]');
-
             const removeLocal = () => {
                 savedOrders = savedOrders.filter(o => o.id !== id);
                 localStorage.setItem('my_orders_list', JSON.stringify(savedOrders));
                 renderOrders();
             };
-
             if (type === 'complete') {
                 fetch(`${url}/editMessageText`, {
                     method: "POST", headers: { "Content-Type": "application/json" },
@@ -1070,26 +801,35 @@
             }
         }
 
-        // ==========================================
-        // 8. ВСПОМОГАТЕЛЬНЫЕ (КАРТА, МОДАЛКИ, ПАСХАЛКА)
-        // ==========================================
+        function openModal(type) {
+            pendingItem = { service: type, amount: null }; 
+            document.getElementById('modalTitle').innerText = type === 'Буст' ? 'Количество миллионов для Буста' : 'Количество миллионов для Сопровождения';
+            document.getElementById('customModal').classList.add('active');
+            setTimeout(() => document.getElementById('customAmountInput').focus(), 100);
+        }
+        function closeModal() { document.getElementById('customModal').classList.remove('active'); document.getElementById('customAmountInput').value = ''; pendingItem = null; }
+        function closeModalOnOverlay(event) { if (event.target.id === 'customModal') closeModal(); }
+        function submitCustomOrder() {
+            var amount = document.getElementById('customAmountInput').value;
+            if (!amount || amount <= 0) { alert('Введите корректное число!'); return; }
+            var serviceType = pendingItem.service;
+            closeModal();
+            addToCart(serviceType, amount + ' млн');
+        }
+
+        let selectedMap = null;
         function openFullScreenMap() { document.getElementById('fullscreenMap').classList.add('active'); }
         function closeFullScreenMap() { document.getElementById('fullscreenMap').classList.remove('active'); }
         function openMapPoint(name, type, price) {
+            selectedMap = { name: name, type: type, price: price };
             document.getElementById('mapModalTitle').innerText = name + ': ' + type;
             document.getElementById('mapModalPrice').innerText = price + ' ₽';
             document.getElementById('mapModal').classList.add('active');
         }
-        function closeMapModal() { document.getElementById('mapModal').classList.remove('active'); }
-        function confirmMapPoint() {
-            // Упрощенно, просто добавляем в корзину
-            addToCart('Сопровождение', '1 игра');
-            closeMapModal(); closeFullScreenMap();
-        }
+        function closeMapModal() { document.getElementById('mapModal').classList.remove('active'); selectedMap = null; }
+        function confirmMapPoint() { if (selectedMap) addToCart('Сопровождение (' + selectedMap.name + ')', '1 игра'); closeMapModal(); closeFullScreenMap(); }
 
-        function toggleFaq(el) {
-            el.classList.toggle('active');
-        }
+        function toggleFaq(el) { el.classList.toggle('active'); }
 
         function showToast(text) {
             const toast = document.getElementById('toast');
@@ -1098,7 +838,7 @@
             setTimeout(() => toast.classList.remove('show'), 2500);
         }
 
-        // ПАСХАЛКА (ТРЯСКА)
+        // ПАСХАЛКА
         let lastShake = 0;
         window.addEventListener('devicemotion', function(event) {
             const acc = event.accelerationIncludingGravity;
@@ -1114,7 +854,6 @@
             }
         });
 
-        // ЗАПУСК
         updateCartUI();
     </script>
 </body>
