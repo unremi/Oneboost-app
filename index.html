@@ -5,33 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>OneBoost</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Подключаем AOS для анимаций при скролле -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
         :root {
-            /* Наши основные цвета */
             --bg-dark: #08030f;
             --bg-card: rgba(25, 10, 45, 0.6);
             --bg-card-hover: rgba(45, 20, 80, 0.8);
+            --gradient-primary: linear-gradient(135deg, #7B46FF 0%, #4C1D95 100%);
             --neon-color: #7B46FF;
             --neon-light: #b195ff;
             --text-main: #ffffff;
             --text-muted: #9b8bb5;
             --glass-border: rgba(123, 70, 255, 0.3);
             --glass-border-hover: rgba(123, 70, 255, 0.7);
-            
-            /* Новый акцентный цвет */
-            --accent-color: #FF4A22;
-            --accent-gradient: linear-gradient(135deg, #FF4A22 0%, #cc3300 100%);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         
         body {
             background-color: var(--bg-dark);
-            /* Живой градиентный фон (наши цвета) */
             background-image: 
                 radial-gradient(circle at 10% 10%, rgba(123, 70, 255, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 90% 90%, rgba(123, 70, 255, 0.1) 0%, transparent 40%),
@@ -45,6 +38,9 @@
             position: relative;
         }
 
+        .svg-icon { width: 24px; height: 24px; stroke: var(--neon-light); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+        .svg-icon-large { width: 32px; height: 32px; stroke: var(--neon-light); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
         /* --- ПЛАВАЮЩИЕ СИМВОЛЫ НА ФОНЕ --- */
         .bg-symbols { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
         .bg-symbols svg { position: absolute; stroke: var(--neon-color); stroke-width: 1.5; fill: none; opacity: 0.08; animation: float 6s ease-in-out infinite; }
@@ -55,9 +51,6 @@
         .sym-5 { top: 45%; left: 80%; width: 35px; height: 35px; animation-delay: 1.5s; }
         .sym-6 { top: 15%; left: 60%; width: 25px; height: 25px; animation-delay: 2.5s; }
         @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(10deg); } 100% { transform: translateY(0px) rotate(0deg); } }
-
-        .svg-icon { width: 24px; height: 24px; stroke: var(--neon-light); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
-        .svg-icon-large { width: 32px; height: 32px; stroke: var(--neon-light); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
         /* --- ШАПКА --- */
         .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding: 10px 5px; }
@@ -93,22 +86,15 @@
         .welcome-title span { color: var(--neon-light); font-weight: 800; text-shadow: 0 0 15px rgba(123, 70, 255, 0.5);}
         .welcome-desc { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; position: relative; z-index: 1; max-width: 80%;}
         
-        /* ОБЪЕМНЫЕ КНОПКИ (Supercell Style) */
-        .btn-primary {
-            background: var(--accent-gradient); /* Акцентный цвет #FF4A22 */
-            color: #fff; border: none; padding: 16px; border-radius: 16px;
-            font-size: 16px; font-weight: 800; width: 100%; cursor: pointer; 
-            box-shadow: 0 6px 0 #992200, 0 10px 20px rgba(0,0,0,0.4); /* Толстая нижняя грань */
-            transition: transform 0.1s, box-shadow 0.1s;
-            font-family: 'Inter', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .btn-go-catalog {
+            background: var(--gradient-primary);
+            color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 14px;
+            font-size: 15px; font-weight: 700; width: 100%; cursor: pointer; transition: all 0.2s; 
             position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(123, 70, 255, 0.3);
         }
-        .btn-primary:active {
-            transform: translateY(4px); /* Вдавливание */
-            box-shadow: 0 2px 0 #992200, 0 4px 10px rgba(0,0,0,0.4);
-        }
+        .btn-go-catalog:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .btn-go-catalog:active { transform: scale(0.97); }
 
         /* --- СЛАЙДЕР --- */
         .section-title { font-size: 17px; font-weight: 700; margin-bottom: 15px; color: var(--text-main); text-align: left; }
@@ -172,7 +158,7 @@
         }
         .contact-btn-wide:hover { background: linear-gradient(90deg, rgba(123, 70, 255, 0.2) 0%, rgba(123, 70, 255, 0.05) 100%); border-color: var(--glass-border-hover); transform: translateY(-2px); box-shadow: 0 5px 20px rgba(123, 70, 255, 0.15);}
         .contact-btn-wide:active { transform: scale(0.98); }
-        .contact-icon-wrap { width: 40px; height: 40px; background: var(--accent-gradient); border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 15px; box-shadow: 0 0 15px rgba(255, 74, 34, 0.4);}
+        .contact-icon-wrap { width: 40px; height: 40px; background: var(--gradient-primary); border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 15px; box-shadow: 0 0 15px rgba(123, 70, 255, 0.4);}
         .contact-text { flex: 1; }
         .contact-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
         .contact-desc { font-size: 12px; color: var(--text-muted); }
@@ -217,7 +203,7 @@
         }
         .currency-switcher::before {
             content: ''; position: absolute; top: 4px; left: 4px; width: calc(33.33% - 2.6px); height: calc(100% - 8px);
-            background: var(--accent-gradient); border-radius: 10px; box-shadow: 0 0 15px rgba(255, 74, 34, 0.3);
+            background: var(--gradient-primary); border-radius: 10px; box-shadow: 0 0 15px rgba(123, 70, 255, 0.3);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 1;
         }
@@ -237,11 +223,11 @@
 
         .btn-custom-amount {
             display: flex; justify-content: center; align-items: center; gap: 10px;
-            background: rgba(255, 74, 34, 0.1); border: 1px solid rgba(255, 74, 34, 0.4);
+            background: rgba(123, 70, 255, 0.1); border: 1px solid var(--glass-border);
             color: var(--text-main); padding: 16px; border-radius: 14px; font-size: 15px; font-weight: 700;
             width: 100%; cursor: pointer; margin-top: 15px; margin-bottom: 25px; transition: all 0.2s;
         }
-        .btn-custom-amount:hover { background: rgba(255, 74, 34, 0.2); border-color: var(--accent-color); box-shadow: 0 0 20px rgba(255, 74, 34, 0.15);}
+        .btn-custom-amount:hover { background: rgba(123, 70, 255, 0.2); border-color: var(--glass-border-hover); box-shadow: 0 0 20px rgba(123, 70, 255, 0.15);}
 
         /* --- ПОЛНОЭКРАННАЯ КАРТА --- */
         .fullscreen-map { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #08030f; z-index: 500; display: none; flex-direction: column; overflow: hidden; opacity: 0; }
@@ -256,11 +242,11 @@
 
         .map-title-fullscreen { position: absolute; top: 30px; left: 20px; font-size: 22px; font-weight: 800; color: var(--text-main); z-index: 10; text-shadow: 0 2px 10px rgba(0,0,0,0.8); letter-spacing: 1px;}
 
-        .map-point { position: absolute; width: 22px; height: 22px; background: rgba(255, 74, 34, 0.3); border: 2px solid var(--accent-color); border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; transform: translate(-50%, -50%); box-shadow: 0 0 20px rgba(255, 74, 34, 0.8), 0 0 40px rgba(255, 74, 34, 0.4); transition: all 0.3s ease; z-index: 5; animation: pulsePoint 2s infinite; }
-        @keyframes pulsePoint { 0% { box-shadow: 0 0 10px rgba(255, 74, 34, 0.5); } 50% { box-shadow: 0 0 30px rgba(255, 74, 34, 1), 0 0 60px rgba(255, 74, 34, 0.6); } 100% { box-shadow: 0 0 10px rgba(255, 74, 34, 0.5); } }
+        .map-point { position: absolute; width: 22px; height: 22px; background: rgba(123, 70, 255, 0.3); border: 2px solid var(--neon-light); border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; transform: translate(-50%, -50%); box-shadow: 0 0 20px rgba(123, 70, 255, 0.8), 0 0 40px rgba(123, 70, 255, 0.4); transition: all 0.3s ease; z-index: 5; animation: pulsePoint 2s infinite; }
+        @keyframes pulsePoint { 0% { box-shadow: 0 0 10px rgba(123, 70, 255, 0.5); } 50% { box-shadow: 0 0 30px rgba(123, 70, 255, 1), 0 0 60px rgba(123, 70, 255, 0.6); } 100% { box-shadow: 0 0 10px rgba(123, 70, 255, 0.5); } }
         .map-point::after { content: ''; width: 8px; height: 8px; background: #fff; border-radius: 50%; }
-        .map-point:hover { transform: translate(-50%, -50%) scale(1.5); background: rgba(255, 74, 34, 0.7); }
-        .map-point-label { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 0 8px #000, 0 0 15px #000; pointer-events: none; background: rgba(10, 3, 20, 0.8); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(255, 74, 34, 0.5); }
+        .map-point:hover { transform: translate(-50%, -50%) scale(1.5); background: rgba(123, 70, 255, 0.7); }
+        .map-point-label { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 0 8px #000, 0 0 15px #000; pointer-events: none; background: rgba(10, 3, 20, 0.8); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(123, 70, 255, 0.5); }
 
         /* --- НИЖНЕЕ МЕНЮ --- */
         .bottom-nav { position: fixed; bottom: 15px; left: 15px; right: 15px; background: rgba(15, 5, 30, 0.85); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); display: flex; justify-content: space-around; padding: 8px; border-radius: 30px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 100; }
@@ -327,7 +313,7 @@
         .modal-btn:hover { opacity: 0.9; }
         .modal-btn:active { transform: scale(0.95); }
         .btn-cancel { background: rgba(255,255,255,0.08); color: var(--text-muted); }
-        .btn-confirm { background: var(--accent-gradient); color: #fff; box-shadow: 0 4px 15px rgba(255, 74, 34, 0.3); }
+        .btn-confirm { background: var(--gradient-primary); color: #fff; box-shadow: 0 4px 15px rgba(123, 70, 255, 0.3); }
 
         /* --- КОРЗИНА --- */
         .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 20px; text-align: center; }
@@ -340,8 +326,9 @@
         .btn-delete-item { background: rgba(255, 0, 85, 0.1); border: 1px solid rgba(255, 0, 85, 0.3); color: #ff0055; padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
         .btn-delete-item:hover { background: rgba(255, 0, 85, 0.2); }
 
-        .btn-checkout { background: var(--accent-gradient); color: #fff; border: none; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 800; width: 100%; cursor: pointer; margin-top: 20px; box-shadow: 0 6px 0 #992200, 0 10px 20px rgba(0,0,0,0.4); transition: transform 0.1s, box-shadow 0.1s; text-transform: uppercase;}
-        .btn-checkout:active { transform: translateY(4px); box-shadow: 0 2px 0 #992200, 0 4px 10px rgba(0,0,0,0.4);}
+        .btn-checkout { background: var(--gradient-primary); color: #fff; border: none; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 20px rgba(123, 70, 255, 0.4); transition: transform 0.1s; }
+        .btn-checkout:hover { transform: translateY(-2px); }
+        .btn-checkout:active { transform: scale(0.97); }
 
         /* --- КРАСИВОЕ УВЕДОМЛЕНИЕ --- */
         .success-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 700; }
@@ -365,23 +352,6 @@
         /* --- TOAST УВЕДОМЛЕНИЕ --- */
         .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(30, 15, 60, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 20px; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 800; opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-
-        /* --- ЭЛЕМЕНТЫ ARENA BREAKOUT (Заглушки для фото) --- */
-        .media-gallery { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
-        .media-card {
-            background: var(--bg-card); border: 1px solid var(--glass-border);
-            border-radius: 20px; overflow: hidden; position: relative;
-            min-height: 180px; display: flex; align-items: flex-end; padding: 20px;
-        }
-        .media-card::before {
-            content: 'ФОТО ИЗ ARENA BREAKOUT'; 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(8,3,15,0.9) 100%), url('https://via.placeholder.com/600x300/150926/7B46FF?text=Arena+Breakout');
-            background-size: cover; background-position: center; z-index: 0; opacity: 0.6;
-        }
-        .media-content { position: relative; z-index: 1; }
-        .media-title { font-size: 20px; font-weight: 800; margin-bottom: 5px; color: #fff; text-shadow: 0 2px 4px #000;}
-        .media-desc { font-size: 13px; color: #ccc; }
     </style>
 </head>
 <body>
@@ -409,37 +379,20 @@
     <!-- ВКЛАДКА: ГЛАВНАЯ -->
     <div id="tab-home" class="tab-content active">
         <div id="home-main-content">
-            
-            <div class="welcome-card" data-aos="fade-up">
+            <div class="welcome-card">
                 <svg class="welcome-watermark" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 <div class="welcome-title">Приветствуем в <br><span>ONEBOOST!</span></div>
                 <div class="welcome-desc">Твой надежный проводник в мир Arena Breakout. Быстро, безопасно и с гарантией.</div>
-                <button class="btn-primary" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">
+                <button class="btn-go-catalog" onclick="switchTab('catalog', document.getElementById('nav-catalog'))">
                     <svg class="svg-icon" viewBox="0 0 24 24" style="width: 18px; height: 18px;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                     Перейти в каталог
                 </button>
             </div>
 
-            <!-- НОВЫЙ БЛОК С ФОТО (Arena Breakout Style) -->
-            <div class="media-gallery" data-aos="fade-up" data-aos-delay="100">
-                <div class="media-card">
-                    <div class="media-content">
-                        <div class="media-title">Лучший лут на локациях</div>
-                        <div class="media-desc">Наши исполнители выносят все самое ценное.</div>
-                    </div>
-                </div>
-                <div class="media-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="media-content">
-                        <div class="media-title">Быстрый фарм коинов</div>
-                        <div class="media-desc">Топовые игроки выполнят заказ в кратчайшие сроки.</div>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="section-title" data-aos="fade-right">Хиты продаж</h3>
+            <h3 class="section-title">Хиты продаж</h3>
             <div class="slider-wrapper">
                 <div class="slider-container" id="slider">
-                    <div class="slide-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="slide-card">
                         <svg class="slide-watermark" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
                         <div class="badge-hit">ХИТ</div>
                         <div class="slide-content">
@@ -451,7 +404,7 @@
                             <button class="slide-btn" onclick="addToCart('Буст', '10 млн')">Заказать</button>
                         </div>
                     </div>
-                    <div class="slide-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="slide-card">
                         <svg class="slide-watermark" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
                         <div class="badge-hit">ХИТ</div>
                         <div class="slide-content">
@@ -463,7 +416,7 @@
                             <button class="slide-btn" onclick="addToCart('Сопровождение', '5 млн')">Заказать</button>
                         </div>
                     </div>
-                    <div class="slide-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="slide-card">
                         <svg class="slide-watermark" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
                         <div class="slide-content">
                             <div class="slide-title">Буст 50 млн</div>
@@ -474,7 +427,7 @@
                             <button class="slide-btn" onclick="addToCart('Буст', '50 млн')">Заказать</button>
                         </div>
                     </div>
-                    <div class="slide-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="slide-card">
                         <svg class="slide-watermark" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
                         <div class="slide-content">
                             <div class="slide-title">Запретная зона</div>
@@ -495,8 +448,8 @@
                 <div class="dot" onclick="goToSlide(3)"></div>
             </div>
 
-            <h3 class="section-title" data-aos="fade-right">Частые вопросы</h3>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="section-title">Частые вопросы</h3>
+            <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     Нужен ли пароль от аккаунта?
                     <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -505,7 +458,7 @@
                     Для услуги «Буст» — да, потребуются данные для входа. Мы гарантируем полную конфиденциальность. Для «Сопровождения» пароль не требуется, вы играете сами.
                 </div>
             </div>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     Когда исполнитель получает деньги?
                     <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -514,7 +467,7 @@
                     Только после того, как вы полностью подтвердите выполнение заказа. Ваши средства защищены до момента сдачи работы.
                 </div>
             </div>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     Какое время выполнения заказов?
                     <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -523,7 +476,7 @@
                     Время напрямую зависит от объема вашего заказа. Чем больше коинов или игр вам нужно, тем больше времени это займет. Мы всегда стараемся выполнять работу максимально быстро.
                 </div>
             </div>
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+            <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     Что, если исполнитель пропал?
                     <svg class="faq-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -533,7 +486,7 @@
                 </div>
             </div>
 
-            <a href="https://t.me/Oneboostmanager" target="_blank" class="contact-btn-wide" data-aos="fade-up">
+            <a href="https://t.me/Oneboostmanager" target="_blank" class="contact-btn-wide">
                 <div class="contact-icon-wrap">
                     <svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                 </div>
@@ -550,9 +503,9 @@
     <div id="tab-catalog" class="tab-content">
         <!-- Стартовый экран каталога -->
         <div id="catalog-start" class="catalog-initial">
-            <h2 class="section-title" data-aos="fade-right">Выберите категорию</h2>
+            <h2 class="section-title">Выберите категорию</h2>
             <div class="catalog-grid" style="grid-template-columns: 1fr; gap: 15px;">
-                <div class="game-card card-purple" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="showPrice('boost')" data-aos="fade-up" data-aos-delay="100">
+                <div class="game-card card-purple" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="showPrice('boost')">
                     <div class="card-content" style="display: flex; align-items: center; gap: 15px;">
                         <div class="card-icon-wrap" style="margin: 0;">
                             <svg class="svg-icon-large" viewBox="0 0 24 24" style="width: 40px; height: 40px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -561,7 +514,7 @@
                     </div>
                     <div class="arrow" style="font-size: 28px;">›</div>
                 </div>
-                <div class="game-card card-dark" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="showPrice('coop')" data-aos="fade-up" data-aos-delay="200">
+                <div class="game-card card-dark" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="showPrice('coop')">
                     <div class="card-content" style="display: flex; align-items: center; gap: 15px;">
                         <div class="card-icon-wrap" style="margin: 0;"><svg class="svg-icon-large" viewBox="0 0 24 24" style="width: 40px; height: 40px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
                         <div><div class="card-title" style="font-size: 18px; font-weight: 700;">Сопровождение</div><div class="card-sub">Играем в одной команде</div></div>
@@ -569,7 +522,7 @@
                     <div class="arrow" style="font-size: 28px;">›</div>
                 </div>
                 <!-- Кнопка КАРТЫ -->
-                <div class="game-card card-dark" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="openFullScreenMap()" data-aos="fade-up" data-aos-delay="300">
+                <div class="game-card card-dark" style="min-height: 100px; flex-direction: row; align-items: center; justify-content: space-between; padding: 20px;" onclick="openFullScreenMap()">
                     <div class="card-content" style="display: flex; align-items: center; gap: 15px;">
                         <div class="card-icon-wrap" style="margin: 0;">
                             <svg class="svg-icon-large" viewBox="0 0 24 24" style="width: 40px; height: 40px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
@@ -584,63 +537,63 @@
         <!-- ПРАЙС БУСТ -->
         <div id="price-boost" class="price-view">
             <div class="back-btn" onclick="closePrice()">← Назад в каталог</div>
-            <div class="price-title" data-aos="fade-up">Прайс: Буст</div>
+            <div class="price-title">Прайс: Буст</div>
             
             <!-- ПЕРЕКЛЮЧАТЕЛЬ ВАЛЮТ -->
-            <div class="currency-switcher" id="curr-switcher-boost" data-active="rub" data-aos="fade-up" data-aos-delay="100">
+            <div class="currency-switcher" id="curr-switcher-boost" data-active="rub">
                 <button class="currency-btn active" onclick="changeCurrency('rub', this, 'curr-switcher-boost')">₽ RUB</button>
                 <button class="currency-btn" onclick="changeCurrency('uah', this, 'curr-switcher-boost')">₴ UAH</button>
                 <button class="currency-btn" onclick="changeCurrency('usd', this, 'curr-switcher-boost')">$ USD</button>
             </div>
 
-            <div class="price-list-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="price-list-container">
                 <div class="price-header"><div>Цена</div><div>Миллионов</div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '5 млн')"><span class="price-val" data-rub="1 300 ₽" data-uah="720 ₴" data-usd="$15">1 300 ₽</span> <span class="coins">5M</span></div><div class="price-item" onclick="addToCart('Буст', '50 млн')"><span class="price-val" data-rub="10 600 ₽" data-uah="5 860 ₴" data-usd="$129">10 600 ₽</span> <span class="coins">50M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '10 млн')"><span class="price-val" data-rub="2 200 ₽" data-uah="1 210 ₴" data-usd="$27">2 200 ₽</span> <span class="coins">10M</span></div><div class="price-item" onclick="addToCart('Буст', '60 млн')"><span class="price-val" data-rub="12 500 ₽" data-uah="6 910 ₴" data-usd="$152">12 500 ₽</span> <span class="coins">60M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '20 млн')"><span class="price-val" data-rub="4 400 ₽" data-uah="2 430 ₴" data-usd="$53">4 400 ₽</span> <span class="coins">20M</span></div><div class="price-item" onclick="addToCart('Буст', '70 млн')"><span class="price-val" data-rub="14 500 ₽" data-uah="8 010 ₴" data-usd="$176">14 500 ₽</span> <span class="coins">70M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '30 млн')"><span class="price-val" data-rub="6 500 ₽" data-uah="3 590 ₴" data-usd="$79">6 500 ₽</span> <span class="coins">30M</span></div><div class="price-item" onclick="addToCart('Буст', '80 млн')"><span class="price-val" data-rub="16 100 ₽" data-uah="8 900 ₴" data-usd="$195">16 100 ₽</span> <span class="coins">80M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '40 млн')"><span class="price-val" data-rub="8 500 ₽" data-uah="4 690 ₴" data-usd="$103">8 500 ₽</span> <span class="coins">40M</span></div><div class="price-item" onclick="addToCart('Буст', '90 млн')"><span class="price-val" data-rub="18 100 ₽" data-uah="10 000 ₴" data-usd="$220">18 100 ₽</span> <span class="coins">90M</span></div></div>
-                <div class="price-row" style="justify-content: center;"><div class="price-item" style="width: 100%; justify-content: center; gap: 10px;" onclick="addToCart('Буст', '100 млн')"><span class="price-val" data-rub="19 600 ₽" data-uah="10 830 ₴" data-usd="$238">19 600 ₽</span> <span class="coins">100M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '5 млн')"><span class="price-val" data-rub="1 300 ₽" data-uah="720 ₴" data-usd="$15">1 300 ₽</span> <span class="coins">5M</span></div><div class="price-item" onclick="addToCart('Буст', '50 млн')"><span class="price-val" data-rub="10 600 ₽" data-uah="5 860 ₽" data-usd="$129">10 600 ₽</span> <span class="coins">50M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '10 млн')"><span class="price-val" data-rub="2 200 ₽" data-uah="1 210 ₽" data-usd="$27">2 200 ₽</span> <span class="coins">10M</span></div><div class="price-item" onclick="addToCart('Буст', '60 млн')"><span class="price-val" data-rub="12 500 ₽" data-uah="6 910 ₽" data-usd="$152">12 500 ₽</span> <span class="coins">60M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '20 млн')"><span class="price-val" data-rub="4 400 ₽" data-uah="2 430 ₽" data-usd="$53">4 400 ₽</span> <span class="coins">20M</span></div><div class="price-item" onclick="addToCart('Буст', '70 млн')"><span class="price-val" data-rub="14 500 ₽" data-uah="8 010 ₽" data-usd="$176">14 500 ₽</span> <span class="coins">70M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '30 млн')"><span class="price-val" data-rub="6 500 ₽" data-uah="3 590 ₽" data-usd="$79">6 500 ₽</span> <span class="coins">30M</span></div><div class="price-item" onclick="addToCart('Буст', '80 млн')"><span class="price-val" data-rub="16 100 ₽" data-uah="8 900 ₽" data-usd="$195">16 100 ₽</span> <span class="coins">80M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Буст', '40 млн')"><span class="price-val" data-rub="8 500 ₽" data-uah="4 690 ₽" data-usd="$103">8 500 ₽</span> <span class="coins">40M</span></div><div class="price-item" onclick="addToCart('Буст', '90 млн')"><span class="price-val" data-rub="18 100 ₽" data-uah="10 000 ₽" data-usd="$220">18 100 ₽</span> <span class="coins">90M</span></div></div>
+                <div class="price-row" style="justify-content: center;"><div class="price-item" style="width: 100%; justify-content: center; gap: 10px;" onclick="addToCart('Буст', '100 млн')"><span class="price-val" data-rub="19 600 ₽" data-uah="10 830 ₽" data-usd="$238">19 600 ₽</span> <span class="coins">100M</span></div></div>
             </div>
-            <button class="btn-primary" style="margin-bottom: 25px;" onclick="openModal('Буст')" data-aos="fade-up" data-aos-delay="300">
-                <svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff; width: 18px; height: 18px;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                ДРУГОЕ КОЛИЧЕСТВО
+            <button class="btn-custom-amount" onclick="openModal('Буст')">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Мне нужно другое количество
             </button>
         </div>
 
         <!-- ПРАЙС СОПРОВОЖДЕНИЕ -->
         <div id="price-coop" class="price-view">
             <div class="back-btn" onclick="closePrice()">← Назад в каталог</div>
-            <div class="price-title" data-aos="fade-up">Прайс: Сопровождение</div>
+            <div class="price-title">Прайс: Сопровождение</div>
             
             <!-- ПЕРЕКЛЮЧАТЕЛЬ ВАЛЮТ -->
-            <div class="currency-switcher" id="curr-switcher-coop" data-active="rub" data-aos="fade-up" data-aos-delay="100">
+            <div class="currency-switcher" id="curr-switcher-coop" data-active="rub">
                 <button class="currency-btn active" onclick="changeCurrency('rub', this, 'curr-switcher-coop')">₽ RUB</button>
                 <button class="currency-btn" onclick="changeCurrency('uah', this, 'curr-switcher-coop')">₴ UAH</button>
                 <button class="currency-btn" onclick="changeCurrency('usd', this, 'curr-switcher-coop')">$ USD</button>
             </div>
 
-            <div class="price-list-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="price-list-container">
                 <div class="price-header"><div>Цена</div><div>Миллионов</div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '5 млн')"><span class="price-val" data-rub="1 300 ₽" data-uah="720 ₴" data-usd="$15">1 300 ₽</span> <span class="coins">5M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '50 млн')"><span class="price-val" data-rub="10 600 ₽" data-uah="5 860 ₴" data-usd="$129">10 600 ₽</span> <span class="coins">50M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '10 млн')"><span class="price-val" data-rub="2 200 ₽" data-uah="1 210 ₴" data-usd="$27">2 200 ₽</span> <span class="coins">10M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '60 млн')"><span class="price-val" data-rub="12 500 ₽" data-uah="6 910 ₴" data-usd="$152">12 500 ₽</span> <span class="coins">60M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '20 млн')"><span class="price-val" data-rub="4 400 ₽" data-uah="2 430 ₴" data-usd="$53">4 400 ₽</span> <span class="coins">20M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '70 млн')"><span class="price-val" data-rub="14 500 ₽" data-uah="8 010 ₴" data-usd="$176">14 500 ₽</span> <span class="coins">70M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '30 млн')"><span class="price-val" data-rub="6 500 ₽" data-uah="3 590 ₴" data-usd="$79">6 500 ₽</span> <span class="coins">30M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '80 млн')"><span class="price-val" data-rub="16 100 ₽" data-uah="8 900 ₴" data-usd="$195">16 100 ₽</span> <span class="coins">80M</span></div></div>
-                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '40 млн')"><span class="price-val" data-rub="8 500 ₽" data-uah="4 690 ₴" data-usd="$103">8 500 ₽</span> <span class="coins">40M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '90 млн')"><span class="price-val" data-rub="18 100 ₽" data-uah="10 000 ₴" data-usd="$220">18 100 ₽</span> <span class="coins">90M</span></div></div>
-                <div class="price-row" style="justify-content: center;"><div class="price-item" style="width: 100%; justify-content: center; gap: 10px;" onclick="addToCart('Сопровождение', '100 млн')"><span class="price-val" data-rub="19 600 ₽" data-uah="10 830 ₴" data-usd="$238">19 600 ₽</span> <span class="coins">100M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '5 млн')"><span class="price-val" data-rub="1 300 ₽" data-uah="720 ₽" data-usd="$15">1 300 ₽</span> <span class="coins">5M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '50 млн')"><span class="price-val" data-rub="10 600 ₽" data-uah="5 860 ₽" data-usd="$129">10 600 ₽</span> <span class="coins">50M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '10 млн')"><span class="price-val" data-rub="2 200 ₽" data-uah="1 210 ₽" data-usd="$27">2 200 ₽</span> <span class="coins">10M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '60 млн')"><span class="price-val" data-rub="12 500 ₽" data-uah="6 910 ₽" data-usd="$152">12 500 ₽</span> <span class="coins">60M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '20 млн')"><span class="price-val" data-rub="4 400 ₽" data-uah="2 430 ₽" data-usd="$53">4 400 ₽</span> <span class="coins">20M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '70 млн')"><span class="price-val" data-rub="14 500 ₽" data-uah="8 010 ₽" data-usd="$176">14 500 ₽</span> <span class="coins">70M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '30 млн')"><span class="price-val" data-rub="6 500 ₽" data-uah="3 590 ₽" data-usd="$79">6 500 ₽</span> <span class="coins">30M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '80 млн')"><span class="price-val" data-rub="16 100 ₽" data-uah="8 900 ₽" data-usd="$195">16 100 ₽</span> <span class="coins">80M</span></div></div>
+                <div class="price-row"><div class="price-item" onclick="addToCart('Сопровождение', '40 млн')"><span class="price-val" data-rub="8 500 ₽" data-uah="4 690 ₽" data-usd="$103">8 500 ₽</span> <span class="coins">40M</span></div><div class="price-item" onclick="addToCart('Сопровождение', '90 млн')"><span class="price-val" data-rub="18 100 ₽" data-uah="10 000 ₽" data-usd="$220">18 100 ₽</span> <span class="coins">90M</span></div></div>
+                <div class="price-row" style="justify-content: center;"><div class="price-item" style="width: 100%; justify-content: center; gap: 10px;" onclick="addToCart('Сопровождение', '100 млн')"><span class="price-val" data-rub="19 600 ₽" data-uah="10 830 ₽" data-usd="$238">19 600 ₽</span> <span class="coins">100M</span></div></div>
             </div>
-            <button class="btn-primary" style="margin-bottom: 25px;" onclick="openModal('Сопровождение')" data-aos="fade-up" data-aos-delay="300">
-                <svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff; width: 18px; height: 18px;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                ДРУГОЕ КОЛИЧЕСТВО
+            <button class="btn-custom-amount" onclick="openModal('Сопровождение')">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Мне нужно другое количество
             </button>
         </div>
     </div>
 
     <!-- ВКЛАДКА: ИНФО -->
     <div id="tab-info" class="tab-content">
-        <h2 class="section-title" style="text-align: center; margin-bottom: 20px;" data-aos="fade-up">ЧТО ТАКОЕ БУСТ И СОПРОВОЖДЕНИЕ?</h2>
+        <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">ЧТО ТАКОЕ БУСТ И СОПРОВОЖДЕНИЕ?</h2>
         
-        <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="info-card">
             <div class="info-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 Сопровождение
@@ -657,7 +610,7 @@
 
         <div class="info-divider"></div>
 
-        <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="info-card">
             <div class="info-title">
                 <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                 Буст
@@ -672,7 +625,7 @@
             </ul>
         </div>
 
-        <a href="https://t.me/Oneboostmanager" target="_blank" class="contact-btn-wide" style="margin-top: 25px;" data-aos="fade-up" data-aos-delay="300">
+        <a href="https://t.me/Oneboostmanager" target="_blank" class="contact-btn-wide" style="margin-top: 25px;">
             <div class="contact-icon-wrap">
                 <svg class="svg-icon" viewBox="0 0 24 24" style="stroke: #fff;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
             </div>
@@ -686,9 +639,9 @@
 
     <!-- ВКЛАДКА: КОРЗИНА -->
     <div id="tab-cart" class="tab-content">
-        <h2 class="section-title" data-aos="fade-right">Корзина</h2>
+        <h2 class="section-title">Корзина</h2>
         <div id="cart-items-container"></div>
-        <div id="cart-empty-state" class="cart-empty" data-aos="fade-up">
+        <div id="cart-empty-state" class="cart-empty">
             <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
             <p>Ваша корзина пуста</p>
         </div>
@@ -698,9 +651,9 @@
 
     <!-- ВКЛАДКА: ЗАКАЗЫ -->
     <div id="tab-orders" class="tab-content">
-        <h2 class="section-title" data-aos="fade-right">Мои заказы (из приложения)</h2>
+        <h2 class="section-title">Мои заказы (из приложения)</h2>
         <div id="orders-list-container"></div>
-        <div id="orders-empty" class="cart-empty" style="display: none;" data-aos="fade-up">
+        <div id="orders-empty" class="cart-empty" style="display: none;">
             <svg class="svg-icon-large" viewBox="0 0 24 24" style="width: 50px; height: 50px; margin-bottom: 20px; stroke: var(--neon-light);">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
@@ -835,16 +788,7 @@
         <span id="toastText">Товар добавлен в корзину</span>
     </div>
 
-    <!-- Подключаем AOS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Инициализация AOS (анимации при скролле)
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 50,
-        });
-
         // --- 1. ЗАЩИТА И БАЗОВАЯ ИНИЦИАЛИЗАЦИЯ ---
         var tg = window.Telegram ? window.Telegram.WebApp : null;
         if (tg) {
@@ -920,7 +864,7 @@
 
             if (tabName === 'home') hideInfo();
             if (tabName === 'catalog') closePrice();
-            if (tabName === 'orders') renderOrders();
+            if (tabName === 'orders') renderOrders(); // Рендерим заказы при переходе
 
             if (tg && tg.BackButton) {
                 if (tabName === 'home') {
@@ -1131,6 +1075,7 @@
             var modal = document.getElementById('checkoutConfirmModal');
             if (modal) modal.classList.add('active');
             
+            // ВОЗВРАЩАЕМ КНОПКУ К ИСХОДНОМУ СОСТОЯНИЮ
             var btn = document.querySelector('#checkoutConfirmModal .btn-confirm');
             btn.innerText = 'Да, оформить';
             btn.onclick = confirmCheckout;
@@ -1179,6 +1124,7 @@
                 if (data.ok) {
                     var groupMsgId = data.result.message_id;
                     
+                    // СОХРАНЯЕМ В ПАМЯТЬ ТЕЛЕФОНА
                     var savedOrders = JSON.parse(localStorage.getItem('my_orders_list') || '[]');
                     var newOrderObj = {
                         id: groupMsgId,
@@ -1284,6 +1230,7 @@
             var url = "https://api.telegram.org/bot" + BOT_TOKEN;
             var savedOrders = JSON.parse(localStorage.getItem('my_orders_list') || '[]');
             
+            // Общая функция для удаления из памяти и обновления экрана
             function removeFromMemoryAndRender() {
                 savedOrders = savedOrders.filter(function(o) { return o.id !== currentAction.id; });
                 localStorage.setItem('my_orders_list', JSON.stringify(savedOrders));
@@ -1293,6 +1240,7 @@
             }
 
             if (currentAction.type === 'complete') {
+                // Меняем сообщение в группе на "Выполнен" (с проверкой ошибки)
                 fetch(url + "/editMessageText", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1308,6 +1256,7 @@
                     if (!data.ok) {
                         alert("Ошибка Telegram (Завершение): " + data.description);
                     }
+                    // В ЛЮБОМ СЛУЧАЕ удаляем из приложения
                     removeFromMemoryAndRender();
                 })
                 .catch(err => {
@@ -1316,6 +1265,7 @@
                 });
                 
             } else if (currentAction.type === 'delete') {
+                // Удаляем сообщение из группы (с проверкой ошибки)
                 fetch(url + "/deleteMessage", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1329,6 +1279,7 @@
                     if (!data.ok) {
                         alert("Ошибка Telegram (Удаление): " + data.description);
                     }
+                    // В ЛЮБОМ СЛУЧАЕ удаляем из приложения
                     removeFromMemoryAndRender();
                 })
                 .catch(err => {
@@ -1349,6 +1300,7 @@
                 var scrollLeft = slider.scrollLeft;
                 var index = Math.round(scrollLeft / width);
                 
+                // Меняем активную точку
                 dots.forEach(function(dot, i) {
                     if (i === index) {
                         dot.classList.add('active');
@@ -1357,12 +1309,13 @@
                     }
                 });
                 
+                // Легкое увеличение активной карточки
                 slideCards.forEach(function(card, i) {
                     if (i === index) {
-                        card.style.transform = 'scale(1)';
+                        card.style.transform = 'scale(1)'; // Возвращаем масштаб
                         card.style.opacity = '1';
                     } else {
-                        card.style.transform = 'scale(0.95)';
+                        card.style.transform = 'scale(0.95)'; // Уменьшаем неактивные
                         card.style.opacity = '0.7';
                     }
                 });
@@ -1382,6 +1335,7 @@
         // --- 10. ЗАПУСК ---
         loadCart();
         
+        // Инициализация первой карточки
         if(slideCards.length > 0) {
             slideCards[0].style.transform = 'scale(1)';
             slideCards[0].style.opacity = '1';
